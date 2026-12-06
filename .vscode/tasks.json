@@ -1,0 +1,574 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Install Commonroom dependencies",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\server",
+				"ci",
+				";",
+				"npm",
+				"--prefix",
+				".\\client",
+				"ci"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Start Commonroom server",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\server",
+				"run",
+				"dev"
+			],
+			"isBackground": true
+		},
+		{
+			"label": "Start Commonroom client",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\client",
+				"run",
+				"dev",
+				"--",
+				"--host",
+				"127.0.0.1"
+			],
+			"isBackground": true
+		},
+		{
+			"label": "Verify Commonroom servers",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-i",
+				"http://127.0.0.1:5000",
+				";",
+				"curl.exe",
+				"-I",
+				"http://127.0.0.1:5173"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Verify Commonroom endpoints",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"Promise.all([fetch('http://127.0.0.1:5000').then(r=>console.log('API',r.status)).catch(e=>console.log('API',e.cause?.code||e.message)),fetch('http://127.0.0.1:5173').then(r=>console.log('Client',r.status)).catch(e=>console.log('Client',e.cause?.code||e.message))])"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Inspect image type package versions",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"view",
+				"file-type@20",
+				"version",
+				"engines",
+				"--json"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Inspect Multer release",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"view",
+				"multer",
+				"version",
+				"engines",
+				"--json"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Inspect client advisories",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\client",
+				"audit",
+				"--json"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Update upload dependencies",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\server",
+				"install",
+				"multer@^2.5.0",
+				"file-type@^20.5.0"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Inspect router upgrade requirements",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"view",
+				"react-router-dom@7.18.7",
+				"engines",
+				"version",
+				"--json"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Inspect frontend upgrade requirements",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"view",
+				"vite@7",
+				"version",
+				"engines",
+				"--json"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Check upload middleware syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				".\\server\\middleware\\upload.js"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Verify upload package versions",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\server",
+				"ls",
+				"multer",
+				"file-type",
+				"--depth=0"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Inspect server audit findings",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\server",
+				"audit",
+				"--json"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Check patched file-type version",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"view",
+				"file-type@21.3.2",
+				"version",
+				"engines",
+				"--json"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Remove incompatible file detector",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\server",
+				"uninstall",
+				"file-type"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Validate upload middleware syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				".\\server\\middleware\\upload.js"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Validate post routes syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				".\\server\\routes\\posts.js"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Verify API health endpoint",
+			"type": "shell",
+			"command": "node -e \"fetch('http://127.0.0.1:5000/api/health').then(r=>r.text()).then(console.log)\"",
+			"isBackground": false
+		},
+		{
+			"label": "Review working tree status",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"status",
+				"--short"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Check diff whitespace errors",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"diff",
+				"--check"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Build client for validation",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\client",
+				"run",
+				"build"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Audit server dependencies final",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\server",
+				"audit"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Audit client dependencies final",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\client",
+				"audit",
+				"--json"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Check running app endpoints",
+			"type": "shell",
+			"command": "$api = Invoke-RestMethod -Uri 'http://127.0.0.1:5000/api/health'; $client = Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:5173/'; \"API ok: $($api.ok)\"; \"Client HTTP: $($client.StatusCode)\"",
+			"isBackground": false
+		},
+		{
+			"label": "Check current project git state",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"C:\\Users\\Raghav\\Downloads\\commonroom\\commonroom",
+				"rev-parse",
+				"--show-toplevel"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Check API health response",
+			"type": "shell",
+			"command": "Invoke-RestMethod -Uri http://127.0.0.1:5000/api/health",
+			"isBackground": false
+		},
+		{
+			"label": "Check only changed project files",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"C:\\Users\\Raghav",
+				"status",
+				"--short",
+				"--",
+				"Downloads/commonroom/commonroom/server/middleware/upload.js",
+				"Downloads/commonroom/commonroom/server/routes/posts.js",
+				"Downloads/commonroom/commonroom/server/routes/users.js",
+				"Downloads/commonroom/commonroom/server/package.json",
+				"Downloads/commonroom/commonroom/server/package-lock.json"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Verify Vite responds",
+			"type": "shell",
+			"command": "(Invoke-WebRequest -UseBasicParsing -Uri http://127.0.0.1:5173/).StatusCode",
+			"isBackground": false
+		},
+		{
+			"label": "Audit production client dependencies",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\client",
+				"audit",
+				"--omit=dev"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Run upload middleware smoke test",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"C:\\Users\\Raghav\\.copilot\\session-state\\091dfeee-aebe-43a0-96e9-76c645171938\\files\\upload-smoke-test.js"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Check image processor compatibility",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"view",
+				"sharp",
+				"version",
+				"engines",
+				"--json"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Inspect React Vite plugin compatibility",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"view",
+				"@vitejs/plugin-react",
+				"version",
+				"peerDependencies",
+				"engines",
+				"--json"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Inspect Tailwind Vite compatibility",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"view",
+				"@tailwindcss/vite",
+				"version",
+				"peerDependencies",
+				"engines",
+				"--json"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Check installed Node version",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--version"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Upgrade client security dependencies",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\client",
+				"install",
+				"vite@^8.4.1",
+				"@vitejs/plugin-react@^6.3.1",
+				"@tailwindcss/vite@^4.3.5",
+				"tailwindcss@^4.3.5",
+				"react-router-dom@^7.18.7"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Install image sanitation dependency",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\server",
+				"install",
+				"sharp@^0.35.6"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Install sharp image processing",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\server",
+				"install",
+				"sharp@^0.35.6"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Sync client lockfile metadata",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\client",
+				"install",
+				"--package-lock-only"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Sync server lockfile metadata",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\server",
+				"install",
+				"--package-lock-only"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Build upgraded client",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\client",
+				"run",
+				"build"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Audit updated server packages",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\server",
+				"audit"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Execute upload regression tests",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\server",
+				"test"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Rerun upload regression tests",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\server",
+				"test"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Diagnose upload test failures",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\server",
+				"test"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Verify sanitized image regression tests",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\server",
+				"test"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Run image processing tests",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\server",
+				"test"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Retest image sanitization suite",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\server",
+				"test"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Run final upload tests",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				".\\server",
+				"test"
+			],
+			"isBackground": false
+		}
+	]
+}

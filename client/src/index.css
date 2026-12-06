@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #eef1f5;
+  --color-surface: #ffffff;
+  --color-ink: #172033;
+  --color-muted: #5b677d;
+  --color-line: #d8dee8;
+  --color-brand: #14746f;
+  --color-brand-deep: #0d5551;
+  --color-brand-soft: #dff0ee;
+  --color-rose: #d1415a;
+}
+
+html, body, #root { min-height: 100%; }
+body { @apply bg-paper text-ink font-sans antialiased; }
+h1, h2, h3 { @apply font-display tracking-tight; }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+@layer components {
+    .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer bg-brand text-white hover:bg-brand-deep; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer border border-line bg-surface text-ink hover:bg-paper; }
+  .btn-danger { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer bg-rose text-white hover:opacity-90; }
+  .input { @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm placeholder:text-muted/70 focus:border-brand focus:outline-none; }
+  .label { @apply mb-1 block text-sm font-medium; }
+  .card { @apply rounded-xl border border-line bg-surface; }
+  .chip { @apply inline-flex items-center rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-medium text-brand-deep; }
+  .tab { @apply px-3 py-2 text-sm font-medium text-muted border-b-2 border-transparent hover:text-ink cursor-pointer; }
+  .tab-active { @apply text-ink border-brand; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
